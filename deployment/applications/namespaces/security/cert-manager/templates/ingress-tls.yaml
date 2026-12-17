@@ -9,4 +9,4 @@ spec:
     name: cloudflare-clusterissuer
     kind: ClusterIssuer
   dnsNames:
-    - "*.demo.zebreje.uk"
+    - "*.dev.zebreje.uk"

@@ -10,9 +10,9 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - signoz.demo.zebreje.uk
+        - signoz.dev.zebreje.uk
   rules:
-    - host: "signoz.demo.zebreje.uk"
+    - host: "signoz.dev.zebreje.uk"
       http:
         paths:
           - pathType: Prefix

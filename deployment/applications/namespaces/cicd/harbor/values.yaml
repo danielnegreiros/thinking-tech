@@ -7,6 +7,6 @@ harbor:
     ingress:
       className: nginx
       hosts:
-        core: harbor.demo.zebreje.uk
-        notary: notary.demo.zebreje.uk
-  externalURL: https://harbor.demo.zebreje.uk
+        core: harbor.dev.zebreje.uk
+        notary: notary.dev.zebreje.uk
+  externalURL: https://harbor.dev.zebreje.uk

@@ -10,9 +10,9 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - vault.demo.zebreje.uk
+        - vault.dev.zebreje.uk
   rules:
-    - host: "vault.demo.zebreje.uk"
+    - host: "vault.dev.zebreje.uk"
       http:
         paths:
           - pathType: Prefix

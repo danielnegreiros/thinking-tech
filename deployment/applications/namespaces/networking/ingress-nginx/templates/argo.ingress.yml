@@ -11,9 +11,9 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - argo.demo.zebreje.uk
+        - argo.dev.zebreje.uk
   rules:
-    - host: "argo.demo.zebreje.uk"
+    - host: "argo.dev.zebreje.uk"
       http:
         paths:
           - pathType: Prefix

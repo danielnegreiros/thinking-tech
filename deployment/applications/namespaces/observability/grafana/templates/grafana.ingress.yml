@@ -10,9 +10,9 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - grafana.demo.zebreje.uk
+        - grafana.dev.zebreje.uk
   rules:
-    - host: "grafana.demo.zebreje.uk"
+    - host: "grafana.dev.zebreje.uk"
       http:
         paths:
           - pathType: Prefix
