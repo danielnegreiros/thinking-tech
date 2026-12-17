@@ -1,0 +1,7 @@
+apiVersion: v2
+appVersion: 0.1.0
+description: A Helm chart to distribute the project vault-operator
+icon: https://example.com/icon.png
+name: vault-operator
+type: application
+version: 0.1.0

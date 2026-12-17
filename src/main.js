@@ -15,10 +15,14 @@ document.getElementById('brand').innerHTML = `<img src="/images/thinking-tech-lo
 
 const href = a => `#/articles/${encodeURIComponent(a.slug)}`
 const minutes = a => Math.max(1, Math.round(a.body.split(/\s+/).length / 220))
+const tags = a => a.tags?.length
+  ? `<p class="tags" aria-label="Tags">${a.tags.map(tag => `<span>${esc(tag)}</span>`).join('')}</p>`
+  : ''
 const cover = a => `<div class="cover">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : tileCover(a.slug)}</div>`
 const card = a => `<li><a class="card" href="${href(a)}">${cover(a)}<div>
   ${a.category ? `<p class="card-kicker">${esc(a.category)}</p>` : ''}
   <h2>${esc(a.title)}</h2><p class="card-summary">${esc(a.summary ?? '')}</p>
+  ${tags(a)}
   <p class="meta"><time>${fmt(a.date)}</time><span>${minutes(a)} min read</span></p></div></a></li>`
 const cards = list => `<ul class="cards">${list.map(card).join('')}</ul>`
 
@@ -43,6 +47,7 @@ function listPage() {
 }
 function articlePage(a) {
   return `<article class="article"><header class="title article-heading"><p class="eyebrow">${esc(a.category ?? 'Essay')}</p><h1>${esc(a.title)}</h1>
+    ${tags(a)}
     <p class="meta"><time>${fmt(a.date)}</time><span>${minutes(a)} min read</span></p></header>
     ${cover(a)}<div class="prose">${render(a.body)}</div>
     <p class="back-link"><a href="#/articles"><span aria-hidden="true">←</span> Back to all articles</a></p></article>`
@@ -85,6 +90,7 @@ const searchIndex = new Fuse(articles.map(article => ({
   title: article.title,
   summary: article.summary ?? '',
   category: article.category ?? '',
+  tags: (article.tags ?? []).join(' '),
   body: article.body.replace(/[#*`>\-_\[\]()]/g, ' ').replace(/\s+/g, ' ').slice(0, 4000)
 })), {
   includeScore: true,
@@ -93,8 +99,9 @@ const searchIndex = new Fuse(articles.map(article => ({
   minMatchCharLength: 2,
   keys: [
     { name: 'title', weight: 0.5 },
-    { name: 'category', weight: 0.2 },
-    { name: 'summary', weight: 0.2 },
+    { name: 'category', weight: 0.15 },
+    { name: 'tags', weight: 0.15 },
+    { name: 'summary', weight: 0.1 },
     { name: 'body', weight: 0.1 }
   ]
 })

@@ -15,6 +15,15 @@ md.renderer.rules.fence = (tokens, i) => {
 }
 md.renderer.rules.table_open = () => '<div class="scroll"><table>'
 md.renderer.rules.table_close = () => '</table></div>'
+md.renderer.rules.link_open = (tokens, idx, options, env, slf) => {
+  const token = tokens[idx]
+  const href = token.attrGet('href') ?? ''
+  if (/^https?:\/\//.test(href)) {
+    token.attrSet('target', '_blank')
+    token.attrSet('rel', 'noopener noreferrer')
+  }
+  return slf.renderToken(tokens, idx, options)
+}
 
 export const render = text => md.render(text)
 

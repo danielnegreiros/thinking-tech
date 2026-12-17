@@ -1,0 +1,8 @@
+postgresql:
+  global:
+    postgresql:
+      auth:
+        existingSecret: kube-bench-pg-credentials
+        secretKeys:
+          adminPasswordKey: pass
+          userPasswordKey: user
