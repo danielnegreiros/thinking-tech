@@ -3,7 +3,7 @@ config:
     destination:
       server: https://kubernetes.default.svc
     source:
-      repoURL: https://github.com/danielnegreiros/devops-quests
+      repoURL: https://github.com/danielnegreiros/thinking-tech
       targetRevision: main
 
 applications:
