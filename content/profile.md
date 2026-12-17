@@ -10,9 +10,8 @@ links:
 ---
 ## About Thinking Tech
 
-Write a few paragraphs about yourself and what you explore through this journal.
+TODO
 
 ## What I work with
 
-- Languages and tools you use
-- Topics you like writing about
+TODO
