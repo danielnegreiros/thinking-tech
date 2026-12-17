@@ -19,7 +19,7 @@ Automate the issuance and renewal of TLS certificates for services in a Kubernet
 
 ### Context / Use Case
 
-Refer to [local setup](https://github.com/danielnegreiros/thinking-tech/blob/main/content/articles/local_setup.md) for checking environment in which this solution is deployed
+Refer to [local setup](#/articles/local_setup) for checking environment in which this solution is deployed
 
 We want to serve web apps over HTTPS with **publicly trusted certificates**.  
 Cloudflare is already set up (DNS zones, API token), and we aim to leverage:

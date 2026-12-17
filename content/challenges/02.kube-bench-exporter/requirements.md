@@ -19,7 +19,7 @@ We need an application that collects **kube-bench** findings, stores them in a d
 
 ### Context / Use Case
 
-Refer to [local setup](https://github.com/danielnegreiros/thinking-tech/blob/main/content/articles/local_setup.md) for checking environment in which this solution is deployed
+Refer to [local setup](#/articles/local_setup) for checking environment in which this solution is deployed
 
 Currently, kube-bench results are stored as raw logs, which makes it hard to query or track security posture over time.  
 A small service should parse kube-bench JSON output, persist it, and provide a data source for dashboards and alerts.
