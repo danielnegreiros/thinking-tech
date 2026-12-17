@@ -14,15 +14,6 @@ Goal: Deploy an almost fully automated solution for issuing and renewing TLS cer
 9. Create [Ingress](https://github.com/danielnegreiros/thinking-tech/blob/main/deployment/applications/namespaces/networking/ingress-nginx/templates/argo.ingress.yml) to make use of the certificates
 
 
-![Diagram](../imgs/01-tls-cert-automation.01.png)
-
-
-### Results
-
-You should see that your browser has accepted the valid TLS certificate.
-
-![TLS](../imgs/tls-browser.png)
-
 ### Why these components
 
 - **ArgoCD** is the GitOps control plane for this environment. It continuously reconciles the applications and configuration stored in Git, keeping deployments repeatable and easier to update or recover.
@@ -40,3 +31,15 @@ You should see that your browser has accepted the valid TLS certificate.
 - **Ingress resources** connect a public or owned domain name to an internal Kubernetes Service and select the certificate issued for that hostname. Together with cert-manager and the Ingress Controller, they provide HTTPS connectivity for applications through a stable domain endpoint.
 
 - **Cloudflare** manages authoritative DNS for the owned domain. cert-manager uses a Cloudflare API token to create and remove DNS challenge records automatically, proving domain ownership to Let's Encrypt without exposing the token in Kubernetes manifests.
+
+
+
+![Diagram](../imgs/01-tls-cert-automation.01.png)
+
+
+### Results
+
+You should see that your browser has accepted the valid TLS certificate.
+
+![TLS](../imgs/tls-browser.png)
+
