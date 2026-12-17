@@ -1,0 +1,8 @@
+:root, [data-theme="paper"] {
+  --bg: #fcfdfe; --surface: #eff3f9; --text: #1b2433; --muted: #5a6679;
+  --accent: #2b44d6; --pop: #ff6f59; --sun: #ffc53d; --card: #ffffff; --line: #d8dfea;
+  --code-keyword: #8a2da5; --code-string: #17703f; --code-number: #a14d00; --code-title: #1d49c4;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}

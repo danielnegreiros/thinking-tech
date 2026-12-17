@@ -1,0 +1,8 @@
+[data-theme="sky"] {
+  --bg: #ffffff; --surface: #eef7fc; --card: #ffffff; --text: #20313d; --muted: #5d7180;
+  --accent: #0b6e99; --pop: #f28c78; --sun: #ffd66b; --line: #d5e8f2;
+  --code-keyword: #8a2da5; --code-string: #17703f; --code-number: #a14d00; --code-title: #0b6e99;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
