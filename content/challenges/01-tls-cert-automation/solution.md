@@ -22,3 +22,21 @@ Goal: Deploy an almost fully automated solution for issuing and renewing TLS cer
 You should see that your browser has accepted the valid TLS certificate.
 
 ![TLS](../imgs/tls-browser.png)
+
+### Why these components
+
+- **ArgoCD** is the GitOps control plane for this environment. It continuously reconciles the applications and configuration stored in Git, keeping deployments repeatable and easier to update or recover.
+
+- **Vault** provides a secure central location for sensitive values such as API tokens and application credentials. It also supports controlled access through authentication and policies instead of storing secrets directly in manifests.
+
+- **vault-auto-unlocker** performs the post-startup setup required by this development environment. It automatically unseals Vault after a restart and can initialize Vault, generate random secrets, and create the policies and supporting configuration needed for the applications to use it.
+
+- **External Secrets Operator** reads secrets from Vault and synchronizes them into native Kubernetes `Secret` resources. Applications and operators can then consume Kubernetes-native credentials without handling Vault authentication or secrets directly.
+
+- **cert-manager** manages the complete certificate lifecycle, including issuance, renewal, and rotation. It integrates with Let's Encrypt and Cloudflare DNS to request trusted certificates for a domain that you own, avoiding manual certificate generation and renewal.
+
+- **The NGINX Ingress Controller** provides the entry point for HTTP and HTTPS traffic into the Kubernetes cluster. It receives requests at a cluster or externally reachable IP, evaluates configured Ingress resources, and routes traffic to the appropriate applications.
+
+- **Ingress resources** connect a public or owned domain name to an internal Kubernetes Service and select the certificate issued for that hostname. Together with cert-manager and the Ingress Controller, they provide HTTPS connectivity for applications through a stable domain endpoint.
+
+- **Cloudflare** manages authoritative DNS for the owned domain. cert-manager uses a Cloudflare API token to create and remove DNS challenge records automatically, proving domain ownership to Let's Encrypt without exposing the token in Kubernetes manifests.
