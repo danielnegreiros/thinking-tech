@@ -1,0 +1,12 @@
+apiVersion: vault.ops.community.dev/v1alpha1
+kind: UserPass
+metadata:
+  name: unlocker
+spec:
+  vaultOperator:
+    name: vault-showcase-cluster
+  name: unlocker
+  mountPath: userpass
+  password: unlocker
+  policies:
+    - unlocker

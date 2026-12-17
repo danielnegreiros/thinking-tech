@@ -1,0 +1,9 @@
+apiVersion: vault.ops.community.dev/v1alpha1
+kind: AuthMethod
+metadata:
+  name: approle
+spec:
+  vaultOperator:
+    name: vault-showcase-cluster
+  type: approle
+  path: approle

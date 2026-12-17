@@ -1,0 +1,9 @@
+apiVersion: vault.ops.community.dev/v1alpha1
+kind: AuthMethod
+metadata:
+  name: kubernetes
+spec:
+  vaultOperator:
+    name: vault-showcase-cluster
+  type: kubernetes
+  path: kubernetes

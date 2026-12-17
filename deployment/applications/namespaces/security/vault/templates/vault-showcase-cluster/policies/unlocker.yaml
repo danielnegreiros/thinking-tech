@@ -1,0 +1,11 @@
+apiVersion: vault.ops.community.dev/v1alpha1
+kind: Policy
+metadata:
+  name: unlocker
+spec:
+  name: unlocker
+  vaultOperator:
+    name: vault-showcase-cluster
+  rules:
+  - path "unlocker/data/*" { capabilities = [ "read", "list" ]}
+  - path "unlocker/metadata/*" { capabilities = [ "read", "list" ]}

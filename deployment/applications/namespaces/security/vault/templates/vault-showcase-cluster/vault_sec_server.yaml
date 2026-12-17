@@ -1,0 +1,12 @@
+apiVersion: vault.ops.community.dev/v1alpha1
+kind: VaultServer
+metadata:
+  name: vault-showcase-cluster
+  namespace: security
+spec:
+  server:
+    serviceName: vault
+    namespace: security
+    port: 8200
+  init: true
+  autoUnlock: true
