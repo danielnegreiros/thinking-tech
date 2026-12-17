@@ -9,16 +9,20 @@ import { initThemes } from './themes/index.js'
 import Fuse from 'fuse.js'
 
 const app = document.getElementById('app')
-const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const assetUrl = path => {
+  if (!path || /^(?:https?:|data:|\/\/)/.test(path)) return path
+  return `${import.meta.env.BASE_URL}${path.replace(/^\.\/?/, '').replace(/^\//, '')}`
+}
 const fmt = d => d ? new Date(d).toLocaleDateString('en', { dateStyle: 'medium', timeZone: 'UTC' }) : ''
-document.getElementById('brand').innerHTML = `<img src="/images/thinking-tech-logo.svg" alt="" aria-hidden="true"><span>${esc(profile.site ?? profile.title)}</span>`
+document.getElementById('brand').innerHTML = `<img src="${assetUrl('images/thinking-tech-logo.svg')}" alt="" aria-hidden="true"><span>${esc(profile.site ?? profile.title)}</span>`
 
 const href = a => `#/articles/${encodeURIComponent(a.slug)}`
 const minutes = a => Math.max(1, Math.round(a.body.split(/\s+/).length / 220))
 const tags = a => a.tags?.length
   ? `<p class="tags" aria-label="Tags">${a.tags.map(tag => `<span>${esc(tag)}</span>`).join('')}</p>`
   : ''
-const cover = a => `<div class="cover">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : tileCover(a.slug)}</div>`
+const cover = a => `<div class="cover">${a.cover ? `<img src="${esc(assetUrl(a.cover))}" alt="" loading="lazy">` : tileCover(a.slug)}</div>`
 const card = a => `<li><a class="card" href="${href(a)}">${cover(a)}<div>
   ${a.category ? `<p class="card-kicker">${esc(a.category)}</p>` : ''}
   <h2>${esc(a.title)}</h2><p class="card-summary">${esc(a.summary ?? '')}</p>
@@ -27,7 +31,7 @@ const card = a => `<li><a class="card" href="${href(a)}">${cover(a)}<div>
 const cards = list => `<ul class="cards">${list.map(card).join('')}</ul>`
 
 const links = () => Object.entries(profile.links ?? {}).map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('')
-const avatar = () => profile.avatar ? `<img class="avatar" src="${esc(profile.avatar)}" alt="${esc(profile.title ?? '')}">` : ''
+const avatar = () => profile.avatar ? `<img class="avatar" src="${esc(assetUrl(profile.avatar))}" alt="${esc(profile.title ?? '')}">` : ''
 const categories = [...new Set(articles.map(a => a.category).filter(Boolean))].sort()
 const catHref = c => `#/category/${encodeURIComponent(c)}`
 document.getElementById('cats').innerHTML = categories.map(c => `<a href="${catHref(c)}">${esc(c)}</a>`).join('')

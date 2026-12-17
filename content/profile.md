@@ -2,7 +2,7 @@
 site: Thinking Tech
 title: Thinking Tech
 tagline: Exploring software, systems, and the ideas behind the technology.
-avatar: /images/avatar.svg
+avatar: images/avatar.svg
 links:
   GitHub: https://github.com/your-user
   LinkedIn: https://linkedin.com/in/your-user

@@ -16,7 +16,7 @@ function challengeArticle(folder, requirement, solution) {
   const body = `${requirement.body}\n\n## Solution\n\n${solutionBody}`
     .replaceAll('../../articles/local_setup.md', '#/articles/local_setup')
     .replaceAll('../01-tls-cert-automation/README.md', '#/articles/01-tls-cert-automation')
-    .replaceAll('../imgs/', '/images/challenges/')
+    .replaceAll('../imgs/', 'images/challenges/')
     .replaceAll('/01-tls-cert-automation.01.png', '/01-tls-cert-automation.01.png')
 
   return {
