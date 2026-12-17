@@ -1,16 +1,16 @@
 ---
-site: Your Tech Journal
-title: Your Name
-tagline: Software developer. Replace this with one line about you.
-avatar: images/avatar.svg
+site: Thinking Tech
+title: Thinking Tech
+tagline: Exploring software, systems, and the ideas behind the technology.
+avatar: /images/avatar.svg
 links:
   GitHub: https://github.com/your-user
   LinkedIn: https://linkedin.com/in/your-user
   Email: mailto:you@example.com
 ---
-## About me
+## About Thinking Tech
 
-Write a few paragraphs about yourself here.
+Write a few paragraphs about yourself and what you explore through this journal.
 
 ## What I work with
 

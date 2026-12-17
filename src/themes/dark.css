@@ -1,0 +1,19 @@
+[data-theme="dark"] {
+  --bg: #10141c;
+  --surface: #1a202b;
+  --card: #151a24;
+  --text: #edf1f7;
+  --muted: #aab4c4;
+  --accent: #92a3ff;
+  --pop: #ff8f7a;
+  --sun: #ffd66b;
+  --line: #303847;
+  --code-keyword: #d69ee2;
+  --code-string: #8fd3a6;
+  --code-number: #f2b86b;
+  --code-title: #91a7ff;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}

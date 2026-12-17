@@ -1,14 +1,51 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My site</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="icon" type="image/svg+xml" href="/images/thinking-tech-logo.svg">
+  <link rel="apple-touch-icon" href="/images/thinking-tech-logo.svg">
+  <title>Thinking Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 </head>
 <body>
-<header><a id="brand" href="#/"></a><nav><a href="#/">Home</a><a href="#/articles">Articles</a><a href="#/about">About</a><select id="theme" aria-label="Theme" hidden></select></nav><nav id="cats" aria-label="Categories"></nav></header>
-<main id="app"></main>
-<footer id="foot" class="links"></footer>
-<script type="module" src="/src/main.js"></script>
+  <header class="site-header">
+    <div class="header-main">
+      <a id="brand" href="#/"></a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#/">Home</a>
+        <a href="#/articles">Articles</a>
+        <a href="#/about">About</a>
+        <button id="search-open" class="search-open" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+          <span>Search</span><kbd>⌘K</kbd>
+        </button>
+        <select id="theme" aria-label="Theme" hidden></select>
+      </nav>
+    </div>
+    <nav id="cats" class="category-nav" aria-label="Categories"></nav>
+  </header>
+  <main id="app"></main>
+  <footer class="site-footer">
+    <span class="footer-mark">Thinking, in public.</span>
+    <div id="foot" class="links"></div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <form method="dialog" class="search-shell">
+      <header class="search-header">
+        <label id="search-title" for="search-input">Search Thinking Tech</label>
+        <button class="search-close" value="close" aria-label="Close search">Esc</button>
+      </header>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+        <input id="search-input" type="search" placeholder="Try “GitHub Actions” or “markdown”" autocomplete="off">
+      </div>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
